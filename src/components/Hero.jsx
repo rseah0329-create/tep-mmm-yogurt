@@ -32,10 +32,42 @@ function FloatingImage({ src, alt, className, delay, xOffset, yOffset }) {
   )
 }
 
+function MobileProductStrip() {
+  const images = [
+    { src: '/images/hero-cup-matcha.jpg', alt: 'Matcha yogurt', rotate: -4 },
+    { src: '/images/hero-cup-berries.jpg', alt: 'Berry yogurt', rotate: 2 },
+    { src: '/images/hero-cup-mulberry.jpg', alt: 'Mulberry yogurt', rotate: -3 },
+  ]
+  return (
+    <motion.div
+      className="flex items-center justify-center gap-3 lg:hidden mt-2 mb-6"
+      initial={{ opacity: 0, y: 30 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: 0.7, type: 'spring', stiffness: 60, damping: 18 }}
+    >
+      {images.map((img, i) => (
+        <motion.img
+          key={img.src}
+          src={img.src}
+          alt={img.alt}
+          className="w-24 h-28 sm:w-28 sm:h-32 rounded-2xl object-cover shadow-[0_12px_24px_-8px_rgba(0,0,0,0.12)]"
+          style={{ rotate: img.rotate }}
+          animate={{ y: [0, i % 2 === 0 ? -6 : 6, 0] }}
+          transition={{
+            duration: 3.5 + i * 0.5,
+            repeat: Infinity,
+            ease: 'easeInOut',
+          }}
+        />
+      ))}
+    </motion.div>
+  )
+}
+
 function ScrollIndicator() {
   return (
     <motion.div
-      className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+      className="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ delay: 1.5 }}
@@ -73,7 +105,7 @@ export default function Hero() {
         style={{ y: bgY }}
       />
 
-      {/* Floating product images */}
+      {/* Floating product images — desktop only */}
       <FloatingImage
         src={floatingImages[0].src}
         alt={floatingImages[0].alt}
@@ -101,14 +133,14 @@ export default function Hero() {
 
       {/* Center content */}
       <motion.div
-        className="relative z-10 text-center px-6 max-w-3xl mx-auto"
+        className="relative z-10 text-center px-5 sm:px-6 max-w-3xl mx-auto pt-20 pb-16 lg:pt-0 lg:pb-0"
         style={{ opacity: textOpacity, y: textY }}
       >
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2, type: 'spring', stiffness: 80, damping: 20 }}
-          className="inline-flex items-center gap-2 bg-white/70 backdrop-blur-sm border border-rose-muted/30 rounded-full px-4 py-1.5 mb-8"
+          className="inline-flex items-center gap-2 bg-white/70 backdrop-blur-sm border border-rose-muted/30 rounded-full px-4 py-1.5 mb-5 sm:mb-8"
         >
           <span className="w-2 h-2 rounded-full bg-rose animate-pulse" />
           <span className="text-xs font-medium text-charcoal-light tracking-wide">
@@ -117,7 +149,7 @@ export default function Hero() {
         </motion.div>
 
         <motion.h1
-          className="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tighter leading-none text-charcoal mb-6"
+          className="text-[2rem] leading-[1.1] sm:text-5xl md:text-7xl font-bold tracking-tighter text-charcoal mb-4 sm:mb-6"
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.35, type: 'spring', stiffness: 60, damping: 18 }}
@@ -128,7 +160,7 @@ export default function Hero() {
         </motion.h1>
 
         <motion.p
-          className="text-lg md:text-xl text-charcoal-light leading-relaxed max-w-xl mx-auto mb-10"
+          className="text-base sm:text-lg md:text-xl text-charcoal-light leading-relaxed max-w-xl mx-auto mb-6 sm:mb-10"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5, type: 'spring', stiffness: 60, damping: 18 }}
@@ -137,8 +169,11 @@ export default function Hero() {
           for the thickest, creamiest yogurt you have ever tasted.
         </motion.p>
 
+        {/* Mobile product images — inline between text and CTAs */}
+        <MobileProductStrip />
+
         <motion.div
-          className="flex flex-col sm:flex-row items-center justify-center gap-4"
+          className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.65, type: 'spring', stiffness: 60, damping: 18 }}
@@ -147,7 +182,7 @@ export default function Hero() {
             href="https://h5.fbmpos.com/r/1633VUg5JMPsAXxw0mDe"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-3 bg-charcoal text-white font-semibold px-10 py-4 rounded-full text-base"
+            className="flex items-center justify-center gap-3 bg-charcoal text-white font-semibold w-full sm:w-auto px-10 py-3.5 sm:py-4 rounded-full text-base"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.96 }}
             transition={{ type: 'spring', stiffness: 300, damping: 15 }}
@@ -158,7 +193,7 @@ export default function Hero() {
             href="https://t.me/Tep3MYogurt"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2.5 bg-white/70 backdrop-blur-sm border border-charcoal/10 text-charcoal font-semibold px-8 py-4 rounded-full text-base"
+            className="flex items-center justify-center gap-2.5 bg-white/70 backdrop-blur-sm border border-charcoal/10 text-charcoal font-semibold w-full sm:w-auto px-8 py-3.5 sm:py-4 rounded-full text-base"
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.97 }}
             transition={{ type: 'spring', stiffness: 300, damping: 15 }}
@@ -167,22 +202,6 @@ export default function Hero() {
             Message Us
           </motion.a>
         </motion.div>
-      </motion.div>
-
-      {/* Mobile hero image (shown instead of floating images on small screens) */}
-      <motion.div
-        className="absolute bottom-24 left-1/2 -translate-x-1/2 lg:hidden"
-        initial={{ opacity: 0, y: 40 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.8, type: 'spring', stiffness: 60, damping: 18 }}
-      >
-        <motion.img
-          src="/images/hero-cup-berries.jpg"
-          alt="Greek yogurt cup with berries"
-          className="w-48 rounded-3xl shadow-[0_20px_40px_-12px_rgba(0,0,0,0.15)] object-cover"
-          animate={{ y: [0, -8, 0] }}
-          transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-        />
       </motion.div>
 
       <ScrollIndicator />
